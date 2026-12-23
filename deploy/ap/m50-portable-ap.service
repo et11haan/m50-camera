@@ -1,0 +1,13 @@
+[Unit]
+Description=M50 portable AP after mandatory WLAN forward guard
+Requires=m50-ap-forward-guard.service NetworkManager.service
+After=m50-ap-forward-guard.service NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/sbin/nft list table inet m50_ap_guard
+ExecStart=/usr/bin/nmcli --wait 40 connection up uuid 99361da2-3a10-4dbc-8f72-c22080879ba5 ifname wlan0
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=M50 independent WLAN no-forward guard
+After=local-fs.target nftables.service
+Before=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/nft -f /etc/m50-ap-forward-guard.nft
+ExecStop=/usr/sbin/nft delete table inet m50_ap_guard
+RemainAfterExit=yes
+
+[Install]
+WantedBy=NetworkManager.service

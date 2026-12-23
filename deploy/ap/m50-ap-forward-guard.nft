@@ -1,0 +1,7 @@
+table inet m50_ap_guard {
+    chain forward {
+        type filter hook forward priority -10; policy accept;
+        iifname "wlan0" oifname != "wlan0" counter drop
+        oifname "wlan0" iifname != "wlan0" counter drop
+    }
+}

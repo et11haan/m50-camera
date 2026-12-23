@@ -1,0 +1,17 @@
+[Unit]
+Description=M50 OLED boot and camera health/status
+After=local-fs.target systemd-tmpfiles-setup.service
+Before=m50-viewfinder.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u /opt/m50-oled/oled_boot.py --bus 1 --address 0x3c
+Restart=on-failure
+RestartSec=3s
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

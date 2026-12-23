@@ -1,0 +1,13 @@
+[Unit]
+Description=M50 isolated AP HTTP input guard
+After=local-fs.target nftables.service
+Before=m50-portable-ap.service m50-viewfinder.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/nft -f /etc/m50-ap-input-guard.nft
+ExecStop=/usr/sbin/nft delete table inet m50_ap_input_guard
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

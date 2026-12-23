@@ -1,0 +1,7 @@
+table inet m50_ap_input_guard {
+    chain input {
+        type filter hook input priority -10; policy accept;
+        ip daddr 10.47.3.1 tcp dport 8080 iifname != { "wlan0", "lo" } counter drop
+        ip daddr 10.47.3.1 tcp dport 8080 iifname "wlan0" ip saddr != 10.47.3.0/24 counter drop
+    }
+}
